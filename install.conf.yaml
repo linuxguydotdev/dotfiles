@@ -1,0 +1,13 @@
+- defaults:
+    link:
+      create: true
+      relink: true
+
+- clean: ['~']
+
+- link:
+    ~/.zshrc: config/zshrc
+    ~/.config/doom: config/doom
+    ~/.config/ghostty: config/ghostty
+    ~/.config/starship.toml: config/starship.toml
+    ~/.config/seance: config/seance

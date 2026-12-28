@@ -1,0 +1,13 @@
+# Set up Starship prompt
+eval "$(starship init zsh)"
+
+bindkey  "^[[H"   beginning-of-line
+bindkey  "^[[F"   end-of-line
+
+# If zshrc_custom exists, source it
+if [ -f ~/.zshrc_custom ]; then
+  source ~/.zshrc_custom
+fi
+
+export PATH=$PATH:$HOME/.config/emacs/bin
+

@@ -1,0 +1,13 @@
+window-width = 120
+window-height = 28
+font-family = "Terminess Nerd Font Mono"
+font-size = 16
+font-feature = -liga
+font-feature = -calt
+font-feature = -dlig
+
+macos-option-as-alt = true
+keybind = alt+left=unbind
+keybind = alt+right=unbind
+
+theme = iTerm2 Default

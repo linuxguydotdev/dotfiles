@@ -1,0 +1,3 @@
+tmux/config/plugins/*
+config/tmux/config/plugins/tmux-powerline
+!tmux/config/plugins/tpm
