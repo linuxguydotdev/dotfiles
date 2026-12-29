@@ -7,7 +7,9 @@
 
 - link:
     ~/.zshrc: config/zshrc
+    ~/.sbclrc: config/sbclrc
     ~/.config/doom: config/doom
+    ~/.config/emacs: config/emacs
     ~/.config/ghostty: config/ghostty
     ~/.config/starship.toml: config/starship.toml
     ~/.config/seance: config/seance

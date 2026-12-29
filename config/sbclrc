@@ -1,0 +1,52 @@
+;;; The following lines added by ql:add-to-init-file:
+#-quicklisp
+(let ((quicklisp-init (merge-pathnames "quicklisp/setup.lisp"
+                                       (user-homedir-pathname))))
+  (when (probe-file quicklisp-init)
+    (load quicklisp-init)))
+
+;;; Slynk: the server that Sly (in Doom Emacs) connects to. START-SLYNK loads
+;;; the Slynk that came with Doom's own copy of Sly, so the two always have
+;;; the same version, and starts it. Every play.lisp in the course calls it.
+(defparameter *sly-directory*
+  (merge-pathnames ".config/emacs/.local/straight/repos/sly/" (user-homedir-pathname))
+  "Where Doom keeps Sly. Change this if your Doom lives somewhere else.")
+
+(defun load-sly-contrib (repo files)
+  "Load FILES (in order) from Doom's REPO and mark the last as provided.
+Slynk's own loader only loads one file per add-on and insists that it calls
+PROVIDE, which sly-macrostep (three files) and sly-asdf (no PROVIDE) break."
+  (let ((dir (merge-pathnames (format nil "../~A/" repo) *sly-directory*)))
+    (when (probe-file dir)
+      (dolist (name files)
+        (load (make-pathname :name name :type "lisp" :defaults dir)))
+      ;; Slynk checks *MODULES* for the upcased name.
+      (provide (string-upcase (car (last files)))))))
+
+(defun start-slynk (&key (port 4005))
+  "Start a Slynk server on PORT for M-x sly-connect, and return the port."
+  (unless (find-package "SLYNK")
+    ;; Sly's stepper needs this in the Lisp before it connects (lesson 01, step 3).
+    (funcall (find-symbol "QUICKLOAD" "QL") :agnostic-lizard :silent t)
+    (let ((loader (merge-pathnames "slynk/slynk-loader.lisp" *sly-directory*)))
+      (unless (probe-file loader)
+        (error "No Slynk at ~A. Is Doom's :lang common-lisp module on? ~
+                Set *SLY-DIRECTORY* in ~~/.sbclrc if Doom is elsewhere." loader))
+      ;; Slynk's own load prints warnings that aren't about your code.
+      (handler-bind ((warning #'muffle-warning))
+        (load loader)
+        (funcall (find-symbol "INIT" "SLYNK-LOADER"))
+        ;; Add-ons whose Lisp half Slynk can't load by itself.
+        (load-sly-contrib "sly-macrostep"
+                          '("package" "collect-macro-forms" "slynk-macrostep"))
+        (load-sly-contrib "sly-asdf" '("slynk-asdf"))
+        (load-sly-contrib "sly-stepper" '("source-tracking-reader" "slynk-stepper"))
+        ;; Sly's add-ons print "; loading ..." and "redefining ..." when Sly
+        ;; connects, on top of the game. Silence those (errors still reach Sly).
+        (sb-int:encapsulate (find-symbol "REQUIRE-MODULE" "SLYNK-LOADER") 'quiet
+          (lambda (original &rest args)
+            (let ((*standard-output* (make-broadcast-stream)))
+              (handler-bind ((sb-kernel:redefinition-warning #'muffle-warning))
+                (apply original args)))))
+        )))
+  (funcall (find-symbol "CREATE-SERVER" "SLYNK") :port port :dont-close t))

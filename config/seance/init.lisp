@@ -18,7 +18,7 @@
 (setf *lines* 32)
 (setf *font* "MonaspiceKr Nerd Font Mono")
 (setf *font-size* 20)
-(use-theme :monokai-pro)
+(use-theme :doom-one)
 
 ;;; A command of your own: find the last web address on screen and open it.
 
