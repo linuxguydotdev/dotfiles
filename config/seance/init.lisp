@@ -7,6 +7,11 @@
 
 (in-package :seance)
 
+;;; Plugins
+
+(use-plugin :which-key)
+(use-plugin :ghostty-themes)
+
 ;;; Settings
 
 (setf *columns* 120)
@@ -66,8 +71,8 @@
 (add-hook *frame-hook* 'underline-current-row)
 |#
 
-;;; Plugins, from the plugins folder next to this file. Cmd-X reload-plugin loads
-;;; one again after you edit it.
-
-(use-plugin :which-key)
-(use-plugin :ghostty-themes)
+(define-prefix *leader-map* "g" "Git")
+(define-keys *leader-map*
+  "g g" (send-string (format nil "git status~%")) :description "Git status"
+  "g l l" (send-string (format nil "git log --oneline~%")) :description "Git log"
+  "g l g" (send-string (format nil "git log --oneline --graph~%")) :description "Git log graph")
