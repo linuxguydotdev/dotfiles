@@ -74,5 +74,5 @@
 (define-prefix *leader-map* "g" "Git")
 (define-keys *leader-map*
   "g g" (send-string (format nil "git status~%")) :description "Git status"
-  "g l l" (send-string (format nil "git log --oneline~%")) :description "Git log"
-  "g l g" (send-string (format nil "git log --oneline --graph~%")) :description "Git log graph")
+  "g l l" (send-string (format nil "git log --oneline --all~%")) :description "Git log"
+  "g l g" (send-string (format nil "git log --oneline --graph --all~%")) :description "Git log graph")
